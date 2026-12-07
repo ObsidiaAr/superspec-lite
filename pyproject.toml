@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "superspec-lite"
+version = "0.2.0"
+description = "Product engineering skills for Spec Kit"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+[project.scripts]
+superspec = "superspec_lite.cli:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+superspec_lite = ["skills/*/SKILL.md", "skills/*/references/*.md"]

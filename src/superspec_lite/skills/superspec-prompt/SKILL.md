@@ -1,0 +1,24 @@
+---
+name: superspec-prompt
+description: "Genera prompts de negocio listos para los comandos nativos de Spec Kit a partir de Discovery, Requirements y Roadmap."
+---
+# superspec-prompt
+
+## Reglas comunes
+- Trabaja en español salvo pedido contrario. Usa la raíz del proyecto como referencia.
+- Conserva IDs existentes y decisiones confirmadas; no sobrescribas información válida. Lee los documentos existentes antes de editar. Marca propuestas, supuestos, decisiones pendientes y hechos confirmados de forma diferenciada.
+- Nunca inventes respuestas del cliente, aprobaciones ni evidencia. En modo sintético explícitamente autorizado, registra las decisiones como sintéticas.
+- No modifiques `.specify/`, `specs/`, comandos nativos, código ni pruebas. No ejecutes automáticamente otra skill ni bloquees el trabajo por un gate. Si falta información, registra el límite y entrega lo que pueda utilizarse.
+- Usa la plantilla en `references/template.md` junto a esta skill como guía, no como formulario rígido. Guarda los resultados en Markdown UTF-8. Resume cambios y asuntos pendientes al terminar.
+
+- Distingue procedencia de estado: `encargo explícito`, `respuesta real`, `respuesta sintética`, `propuesta del analista`, `supuesto` o `derivación` (con IDs de origen). Estado: confirmado real, aceptado sintético, propuesto o pendiente. Un supuesto o propuesta no se vuelve confirmado por aparecer en otro documento; separa en filas o criterios distintos las afirmaciones de origen mixto. En modo sintético autorizado puedes decidir sin preguntas al operador, pero registra el razonamiento y el estado sintético; no atribuyas decisiones al cliente real.
+
+## Procedimiento
+1. Lee los tres documentos de negocio y, si existen, las specs y la constitución nativas pertinentes en modo lectura. Comprueba qué comandos están instalados leyendo sus instrucciones locales; no supongas que todas las versiones tienen los mismos comandos o nombres.
+2. Identifica la entrega solicitada o la primera del roadmap. Genera siempre el prompt de Specify con objetivo, actores, flujos, reglas, criterios observables, alcance, exclusiones, referencias a IDs y preguntas abiertas. No soluciones decisiones técnicas salvo restricciones confirmadas.
+3. Genera Constitution solo cuando se solicite o falte y haya principios transversales útiles; Plan solo si hay restricciones técnicas o integraciones que aporten información adicional. Clarify cuando existan preguntas de negocio relevantes; Analyze o Converge solo si el comando existe y hay escenarios críticos adicionales. No generes prompts vacíos para Tasks/Implement ni repitas documentación nativa.
+4. Guarda cada prompt como `docs/product/prompts/<entrega>/<etapa>.md` (por ejemplo `rel-001/specify.md`); usa `docs/product/prompts/constitution.md` para principios globales. Incluye el texto listo para pegar, no ejecutes comandos automáticamente. Si no se detecta una instalación nativa, marca el nombre de invocación como pendiente de verificar.
+5. Traslada las necesidades UX y criterios observables al Specify; las preferencias visuales, referencias y restricciones de implementación pertinentes al Plan (o Specify si definen el resultado de negocio). Mantén su procedencia y estado. No conviertas propuestas pendientes en requisitos aprobados ni obligues a instalar herramientas de diseño. Si hay una decisión pendiente importante, formula una pregunta para Clarify; en modo sintético usa únicamente las decisiones sintéticas autorizadas y explícitas.
+6. Añade una tabla breve de traspaso dentro de cada archivo, fuera del texto para copiar: ID de origen, estado, sección/frase del prompt, criterio observable y destino nativo previsto. Para Specify cubre todos los requisitos de la entrega; para los otros prompts solo los pertinentes. Si un ID se cubre en otro prompt, remite a él; si está excluido o pendiente, indica el motivo. No inventes IDs FR/US/T ni afirmes que un artefacto futuro existe. Si ya existen artefactos nativos, puedes registrar referencias reales verificadas, en lectura, distinguiendo destino previsto de correspondencia observada.
+7. Cuando sea pertinente, incorpora en el texto nativo una instrucción de conservar los scripts de prueba reproducibles, comandos, entorno y resultados reales; distingue inspección, simulación, navegador real y aceptación humana. Si no se puede ejecutar una comprobación, registra pendiente y causa, sin equivalencias falsas. No crees scripts ni informes de prueba desde esta skill; su ejecución pertenece al ciclo nativo.
+8. Comprueba cobertura de los requisitos de la entrega, consistencia con decisiones confirmadas y ausencia de requisitos inventados. Mantén el prompt autocontenido para reglas críticas y enlaza detalles secundarios. Indica qué archivos se generaron, qué preguntas siguen abiertas y cómo invocar el comando nativo verificado.
