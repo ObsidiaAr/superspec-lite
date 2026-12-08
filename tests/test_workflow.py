@@ -210,6 +210,8 @@ class WorkflowTest(unittest.TestCase):
         self.commit("Unrelated change", "Feature: FEAT-002\nTasks: T001")
         report, _ = self.report(inputs)
         with self.assertRaisesRegex(RuntimeError, "sin trazabilidad"):
+            self.feature().pre(prepare=True)
+        with self.assertRaisesRegex(RuntimeError, "sin trazabilidad"):
             self.feature().post(report)
 
     def test_visual_states_and_stale_evidence(self):

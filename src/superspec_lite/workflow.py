@@ -8,6 +8,7 @@ from pathlib import Path
 
 ID = re.compile(r"FEAT-[0-9]{3,}")
 PROTECTED = {"main", "master", "trunk", "develop", "development", "integration", "production"}
+PLANNING_STAGES = {"discovery", "requirements", "roadmap", "specify", "clarify", "plan", "tasks", "design"}
 
 
 def git(root, *args, optional=False):
@@ -227,12 +228,14 @@ class Feature:
         journal = self.root / f".superspec/evidence/{self.id}/status.json"
         if journal.is_file():
             progress = self.progress(read(journal))
-            for stage, result in progress["stages"].items():
-                if stage in {"discovery", "requirements", "roadmap", "specify", "clarify", "plan", "tasks", "design"}:
-                    if result["evidence"] != "current":
-                        raise RuntimeError(f"Revisá la evidencia de {stage} antes de Implement.")
-        if prepare and not self.binding:
-            self.git("config", "--local", self.key, self.branch)
+            unusable = sorted(stage for stage, result in progress["stages"].items()
+                              if stage in PLANNING_STAGES and result["evidence"] != "current")
+            if unusable:
+                raise RuntimeError(f"Revisá la evidencia de {', '.join(unusable)} antes de Implement.")
+        if prepare:
+            self.trace()
+            if not self.binding:
+                self.git("config", "--local", self.key, self.branch)
         return inputs
 
     def tasks(self):
